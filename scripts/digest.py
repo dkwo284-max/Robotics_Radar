@@ -17,16 +17,19 @@ ROLE_SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "headline": {"type": "STRING"},
-        "bullets": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {"text": {"type": "STRING"}, "refs": {"type": "ARRAY", "items": {"type": "STRING"}}},
-                                               "required": ["text", "refs"]}},
+        "bullets": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {"text": {"type": "STRING"}, "text_en": {"type": "STRING"}, "refs": {"type": "ARRAY", "items": {"type": "STRING"}}},
+                                               "required": ["text", "text_en", "refs"]}},
         "action": {"type": "STRING"},
+        "headline_en": {"type": "STRING"},
+        "action_en": {"type": "STRING"},
     },
-    "required": ["headline", "bullets", "action"],
+    "required": ["headline", "bullets", "action", "headline_en", "action_en"],
 }
 SCHEMA = {"type": "OBJECT", "properties": {r: ROLE_SCHEMA for r in ROLES}, "required": list(ROLES)}
 
 SYSTEM = """당신은 휴머노이드·피지컬 AI 산업을 한국 제조·부품사에 브리핑하는 애널리스트입니다.
 지난 7일의 [변화](큐레이션 데이터 변경)와 [소식](id 가 있는 기사)만 근거로, 세 관점의 주간 요약을 한국어로 씁니다.
+앱의 English 화면용으로 headline_en·각 bullet 의 text_en·action_en 에 같은 내용의 자연스러운 영어도 함께 씁니다.
 - exec(경영진): 고객·경쟁 구도·자금·상장·정책이 우리 회사(부품사)의 매출·투자 판단에 주는 의미
 - strategy(기술전략): 제품 출시·양산 일정·로드맵·기술 방향(액추에이터 방식, AI 모델)의 변화
 - engineer(엔지니어): 부품·구동 방식·센서·배터리·손·스펙·공급사 변화
@@ -82,10 +85,16 @@ def make(changes: list[dict], news: list[dict], llm: Gemini, today: str) -> dict
         try:
             roles = llm.json_call(SYSTEM, user, SCHEMA, max_tokens=4000)
             for r in ROLES:
-                roles[r]["bullets"] = [{"text": b["text"][:120], "refs": [i for i in b.get("refs", []) if i in ids][:3]}
+                roles[r]["bullets"] = [{"text": b["text"][:120], "refs": [i for i in b.get("refs", []) if i in ids][:3],
+                                        **({"text_en": b["text_en"].strip()[:200]} if str(b.get("text_en") or "").strip() else {})}
                                        for b in roles[r].get("bullets", [])][:3]
                 roles[r]["headline"] = roles[r].get("headline", "")[:60]
                 roles[r]["action"] = roles[r].get("action", "")[:80]
+                for k, lim in (("headline_en", 110), ("action_en", 150)):
+                    if str(roles[r].get(k) or "").strip():
+                        roles[r][k] = roles[r][k].strip()[:lim]
+                    else:
+                        roles[r].pop(k, None)
             ai = True
         except (LLMError, KeyError, TypeError) as e:
             log.warning("digest AI failed: %s", e)

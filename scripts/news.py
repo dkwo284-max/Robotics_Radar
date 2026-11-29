@@ -58,6 +58,8 @@ SCHEMA = {
                     "type": {"type": "STRING", "enum": TYPES},
                     "title_ko": {"type": "STRING"},
                     "summary_ko": {"type": "STRING"},
+                    "title_en": {"type": "STRING"},
+                    "summary_en": {"type": "STRING"},
                     "importance": {"type": "INTEGER"},
                     "audience": {"type": "ARRAY", "items": {"type": "STRING", "enum": ROLES}},
                     "layer": {"type": "STRING", "enum": LAYERS},
@@ -75,7 +77,7 @@ SCHEMA = {
                         },
                     },
                 },
-                "required": ["id", "relevant", "companies", "type", "title_ko", "summary_ko", "importance", "audience", "layer", "facts"],
+                "required": ["id", "relevant", "companies", "type", "title_ko", "summary_ko", "title_en", "summary_en", "importance", "audience", "layer", "facts"],
             },
         }
     },
@@ -89,6 +91,7 @@ SYSTEM = """당신은 휴머노이드·피지컬 AI 산업을 한국 제조·부
 - title_ko: 자연스러운 한국어 제목(45자 이내).
 - summary_ko: 한국 부품사·투자 관점에서 왜 중요한지 한 문장(80자 이내). 주어진 제목·설명에 있는 사실만 쓰고 없는 수치를 지어내지 마세요.
 - title_ko·summary_ko 는 한글로만 쓰세요. 중국어·영어·스페인어 단어를 섞지 말고 고유명사도 한글로 표기합니다(예: Boston Dynamics → 보스턴 다이나믹스, 固态电池 → 전고체 배터리).
+- title_en·summary_en: 앱의 English 화면용으로 title_ko·summary_ko 와 같은 내용의 자연스러운 영어(제목 90자, 요약 160자 이내). 영어 고유명사는 원래 표기 그대로.
 - importance: 1(참고) 2(주목) 3(의사결정에 영향 — 1억 달러 이상 조달, 상장 단계 변화, 양산 일정 변경, 대형 고객 계약, 규제 통과).
   3 은 드물게(전체의 10% 이내) 주세요. 신제품 시연·행사·채용·전망 기사는 1~2 입니다.
 - facts: 기사에 명시된 회사 전체 수치만. field 는 valuation·funding_total·revenue·orders(모두 금액, USD 백만으로 환산 — 위안은 7.1, 원은 1400, 홍콩달러 7.8 로 나눔.
@@ -218,6 +221,8 @@ def classify(items: list[dict], companies: list[dict], llm: Gemini, limit: int,
         out.append({**x, "ai": True, "companies": [c for c in r.get("companies", []) if c in ids],
                     "type": r.get("type") if r.get("type") in TYPES else "other",
                     "title_ko": r.get("title_ko", "")[:80], "summary_ko": r.get("summary_ko", "")[:140],
+                    **({"title_en": r["title_en"].strip()[:120]} if str(r.get("title_en") or "").strip() else {}),
+                    **({"summary_en": r["summary_en"].strip()[:200]} if str(r.get("summary_en") or "").strip() else {}),
                     "importance": min(3, max(1, int(r.get("importance", 1)))),
                     "audience": [a for a in r.get("audience", []) if a in ROLES] or ROLE_BY_TYPE.get(r.get("type"), []),
                     "layer": r.get("layer") if r.get("layer") in LAYERS else "none",

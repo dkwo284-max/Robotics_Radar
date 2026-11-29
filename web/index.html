@@ -487,12 +487,17 @@ details.fold[open] > summary::after { content: "접기"; }
 .pb-tl > div { border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; font-size: .8rem; } .pb-tl h4 { margin: 0 0 4px; font-size: .8rem; }
 .pb-tl ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
 </style>
+<script>window.I18N_CFG = { key: "robotics-radar:lang", title: "Robotics Radar" };</script>
+<script src="./i18n-dict.js?v=1"></script>
+<script src="./i18n.js?v=1"></script>
+<style>.lang-slot{display:inline-flex;align-items:center;flex:none}.lang-slot .i18n-btn{color:var(--muted,inherit)}</style>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap">
     <div class="brand"><img src="icon.svg" alt=""><h1>로봇 레이더</h1></div>
     <div class="meta" id="meta">불러오는 중…</div>
+    <span class="lang-slot" data-i18n-slot></span>
     <button class="themebtn" id="theme" aria-label="화면 테마 바꾸기" title="테마: 자동"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
   </div>
 </header>
