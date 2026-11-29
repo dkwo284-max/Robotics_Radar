@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import math
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -379,7 +380,7 @@ def alerts(companies: list[dict], news: dict, prices: dict, moves: dict, as_of: 
     out = []
     key_news = [x for x in news.get("items", []) if x.get("importance", 1) >= 3 and x["date"] >= week]
     for x in key_news[:4]:  # 경보는 최근 핵심 소식 4건까지 — 나머지는 '오늘의 소식'에
-        out.append({"level": "high", "kind": "news", "title": x.get("title_ko") or x["title"], "sub": x.get("summary_ko", ""),
+        out.append({"level": "high", "kind": "news", "title": x.get("title_ko") or x["title"], "sub": x.get("summary_ko", ""), **_en(x, "sub"),
                     "ids": x.get("companies", []), "url": x["url"], "date": x["date"]})
     pending = news["proposals"]
     if pending:
@@ -405,9 +406,18 @@ def news_block(news: dict, days: int = 45) -> list[dict]:
         return []
     newest = max(x["date"] for x in news["items"])
     cutoff = (date.fromisoformat(newest) - timedelta(days=days)).isoformat()
-    keep = ("id", "date", "title", "title_ko", "summary_ko", "source", "url", "companies", "type", "importance", "ai", "query",
+    keep = ("id", "date", "title", "title_ko", "summary_ko", "title_en", "summary_en", "source", "url", "companies", "type", "importance", "ai", "query",
             "audience", "layer", "signpost", "topic", "also", "n_src")
-    return [{k: x.get(k) for k in keep} for x in news["items"] if x["date"] >= cutoff][:600]
+    return [{k: x.get(k) for k in keep if k in x or k not in ("title_en", "summary_en")} for x in news["items"] if x["date"] >= cutoff][:600]
+
+
+def _en(x: dict, sub: str = "") -> dict:
+    """영어 화면용 제목(·요약): AI 영어판, 없으면 영어 원문 제목. 없으면 빈 dict."""
+    t = x.get("title_en") or (x.get("title") if x.get("title") and not re.search("[가-힣]", x["title"]) else "")
+    out = {"title_en": t} if t else {}
+    if sub and t:
+        out[sub + "_en"] = x.get("summary_en") or ""   # 빈 값 = 영어 화면에서 한국어 요약 줄을 숨김
+    return out
 
 
 RM_NEWS = {"production": {"production", "supply"}, "product": {"product"}, "deploy": {"deploy", "partner"},
@@ -425,7 +435,7 @@ def roadmap_watch(companies: list[dict], news: list[dict], today: str) -> list[d
             hits = [x for x in news if x["date"] >= since and c["id"] in (x.get("companies") or []) and x.get("type") in RM_NEWS[r["type"]]]
             if hits:
                 out.append({"company": c["id"], "title": r["title"], "when": r["when"], "status": r["status"], "type": r["type"],
-                            "news": [{"id": x["id"], "title": x.get("title_ko") or x["title"], "url": x["url"], "date": x["date"]} for x in hits[:3]]})
+                            "news": [{"id": x["id"], "title": x.get("title_ko") or x["title"], **_en(x), "url": x["url"], "date": x["date"]} for x in hits[:3]]})
     return out
 
 
@@ -436,7 +446,7 @@ def signpost_moves(strategy: dict, news: list[dict], today: str) -> dict:
     for sp in strategy["signposts"]:
         hits = [x for x in news if x.get("signpost") == sp["id"] and x["date"] >= since]
         if hits:
-            out[sp["id"]] = {"count": len(hits), "news": [{"id": x["id"], "title": x.get("title_ko") or x["title"], "url": x["url"],
+            out[sp["id"]] = {"count": len(hits), "news": [{"id": x["id"], "title": x.get("title_ko") or x["title"], **_en(x), "url": x["url"],
                                                           "date": x["date"], "importance": x.get("importance", 1)} for x in hits[:3]]}
     return out
 

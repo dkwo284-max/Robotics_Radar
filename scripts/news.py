@@ -272,6 +272,45 @@ def plan_window(ncfg: dict, old: dict, today: date) -> dict:
     return {"days": days, "per": int(ncfg.get("per_company", 3)), "per_patent": int(ncfg.get("per_company_patent", 2)), "backfill": False}
 
 
+EN_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {"items": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+        "id": {"type": "STRING"}, "title_en": {"type": "STRING"}, "summary_en": {"type": "STRING"}},
+        "required": ["id", "title_en", "summary_en"]}}},
+    "required": ["items"],
+}
+EN_SYSTEM = """앱의 English 화면용 번역가입니다. 각 id 의 한국어 제목·요약을 같은 뜻의 자연스러운 영어로 옮기세요.
+title_en 90자, summary_en 160자 이내. 영어 고유명사는 원래 표기 그대로. 내용을 더하거나 빼지 마세요."""
+
+
+def backfill_en(items: list[dict], llm: Gemini, limit: int = 80) -> int:
+    """영어판(title_en)이 없는 예전 기사 중 원문 제목이 한국어인 것을 최근 것부터 영어로 채운다(하루 한 번, 요청 1~2회).
+    원문이 영어인 기사는 화면이 원문 제목을 쓰므로 건너뛴다."""
+    todo = [x for x in items if x.get("title_ko") and "title_en" not in x and re.search("[가-힣]", x.get("title", ""))][:limit]
+    n = 0
+    for start in range(0, len(todo), 40):
+        if llm.requests >= llm.max_requests:
+            break
+        chunk = todo[start:start + 40]
+        user = "\n\n".join(f"[id] {x['id']}\n[제목] {x['title_ko']}\n[요약] {x.get('summary_ko', '')}" for x in chunk)
+        try:
+            out = llm.json_call(EN_SYSTEM, user, EN_SCHEMA, max_tokens=12000)
+        except LLMError as e:
+            log.warning("news EN backfill failed: %s", e)
+            break
+        rows = {r.get("id"): r for r in out.get("items", [])}
+        for x in chunk:
+            r = rows.get(x["id"])
+            if r and str(r.get("title_en") or "").strip():
+                x["title_en"] = r["title_en"].strip()[:120]
+                if str(r.get("summary_en") or "").strip():
+                    x["summary_en"] = r["summary_en"].strip()[:200]
+                n += 1
+    if n:
+        log.info("news: English backfilled for %d older item(s)", n)
+    return n
+
+
 def skip_ai_this_run(n_new: int, first_of_day: bool, min_new: int) -> bool:
     """하루 AI 는 첫 실행에서 한 번 쓰고, 같은 날 다른 실행은 새 기사가 min_new 건 이상일 때만 다시 쓴다.
     건너뛴 기사는 저장하지 않으므로 다음 실행(또는 내일)에 새 기사로 다시 잡힌다."""
@@ -320,6 +359,8 @@ def update_news(cfg: dict, old: dict, companies: list[dict], llm: Gemini, client
         items[x["id"]] = x
     cutoff = (date.today() - timedelta(days=int(cfg["news"].get("keep_days", 120)))).isoformat()
     live = sorted((x for x in items.values() if x["date"] >= cutoff), key=lambda x: (x["date"], x["id"]), reverse=True)
+    if llm.enabled and first_of_day:
+        backfill_en(live, llm, int(cfg["news"].get("en_backfill_per_day", 120)))
     # 백필은 질의의 20% 넘게 실패하면 '이력 확보'로 치지 않고 다음 실행에서 다시 한다
     ok = not stats.get("queries") or stats.get("failed", 0) <= 0.2 * stats["queries"]
     covered = int(cfg["news"].get("backfill_days", 30)) if (win["backfill"] and ok) else int(old.get("covered_days", 0))
