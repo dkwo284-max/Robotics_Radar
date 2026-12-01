@@ -1,6 +1,54 @@
 {
 "items":[
 {
+"date":"2026-12-01",
+"kind":"paper",
+"layer":"humanoid",
+"title":"논문 신호(휴머노이드(전체)) 최근 12개월 788 → 1062편",
+"roles":[
+"strategy",
+"engineer"
+],
+"frm":788,
+"to":1062
+},
+{
+"date":"2026-12-01",
+"kind":"paper",
+"layer":"actuator",
+"title":"논문 신호(액추에이터(휴머노이드)) 최근 12개월 54 → 80편",
+"roles":[
+"strategy",
+"engineer"
+],
+"frm":54,
+"to":80
+},
+{
+"date":"2026-12-01",
+"kind":"paper",
+"layer":"vla",
+"title":"논문 신호(VLA 모델) 최근 12개월 1538 → 1986편",
+"roles":[
+"strategy",
+"engineer"
+],
+"frm":1538,
+"to":1986
+},
+{
+"date":"2026-12-01",
+"kind":"paper",
+"layer":"wbc",
+"title":"논문 신호(전신 제어·보행) 최근 12개월 232 → 294편",
+"roles":[
+"strategy",
+"engineer"
+],
+"frm":232,
+"to":294
+},
+{
 "date":"2026-11-13",
 "kind":"fact",
 "company":"agility",
