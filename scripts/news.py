@@ -203,7 +203,7 @@ def classify(items: list[dict], companies: list[dict], llm: Gemini, limit: int,
     warn = None
     rows: dict[str, dict] = {}
     try:
-        rows = {r.get("id"): r for r in llm.json_call(SYSTEM, user, schema([s["id"] for s in signposts]), max_tokens=32000).get("items", [])}
+        rows = {r.get("id"): r for r in llm.json_call(SYSTEM, user, schema([s["id"] for s in signposts]), max_tokens=32000, task="insight").get("items", [])}   # 기사 요약·분류 = 요약 모델
     except LLMError as e:
         log.warning("news AI failed: %s", e)
         warn = "AI 분류에 실패해 제목만 표시합니다."

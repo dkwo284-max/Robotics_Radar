@@ -21,7 +21,7 @@ class LLM:
     def __init__(self, ok=True):
         self.ok, self.calls = ok, 0
 
-    def json_call(self, system, user, schema, max_tokens=0):
+    def json_call(self, system, user, schema, max_tokens=0, task="collect"):
         self.calls += 1
         return {"items": [{"key": k.split("] ")[1], "ok": self.ok, "reason": "정의와 일치"} for k in [ln for ln in user.split("\n") if ln.startswith("[key]")]]}
 

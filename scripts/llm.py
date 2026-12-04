@@ -24,7 +24,10 @@ class Gemini:
         self.max_http = int(lc.get("max_http_attempts", 3))  # 요청 1건당 실제 HTTP 호출 상한(모델 바꿔 재시도·재시도 합산)
         # 정해진 시각의 실제 배포 실행(AI_PROFILE=production)은 models_production(Flash 우선), 수동·테스트는 models(Flash-Lite 우선)
         production = os.environ.get("AI_PROFILE", "").strip().lower() == "production"
+        # 역할별 모델: 테스트(수동) = Flash-Lite, 실제 실행의 정보 수집(분류·선별·번역) = Flash, 실제 실행의 요약·인사이트 = Gemini 4 Hydrogen
+        # (앞 모델이 한도·과부하·없음이면 목록의 다음 모델로 자동 대체)
         self.models = list((lc.get("models_production") if production else None) or lc.get("models", ["gemini-flash-latest"]))
+        self.models_insight = list((lc.get("models_insight_production") if production else None) or self.models)
         self.max_requests = int(lc.get("max_requests_per_run", 1))
         self.client = client or httpx.Client(timeout=float(lc.get("timeout_seconds", 240)))
         self.requests = 0
@@ -33,7 +36,8 @@ class Gemini:
     def enabled(self) -> bool:
         return bool(self.key)
 
-    def json_call(self, system: str, user: str, schema: dict, max_tokens: int = 16000) -> dict:
+    def json_call(self, system: str, user: str, schema: dict, max_tokens: int = 16000, task: str = "collect") -> dict:
+        """task: "collect"(정보 수집·분류·번역) 또는 "insight"(요약·해설)."""
         if not self.key:
             raise LLMError("GEMINI_API_KEY not set")
         if self.requests >= self.max_requests:
@@ -50,7 +54,7 @@ class Gemini:
         }
         last = None
         http = 0
-        for model in self.models:
+        for model in (self.models_insight if task == "insight" else self.models):
             for attempt in range(2):
                 if http >= self.max_http:
                     raise LLMError(last or "max_http_attempts reached")

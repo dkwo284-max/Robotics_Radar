@@ -22,7 +22,7 @@ class FakeLLM:
     def __init__(self, reply=None, enabled=True):
         self.reply, self.enabled, self.requests = reply, enabled, 0
 
-    def json_call(self, system, user, schema, max_tokens=16000):
+    def json_call(self, system, user, schema, max_tokens=16000, task="collect"):
         self.requests += 1
         return self.reply
 
@@ -163,7 +163,7 @@ class _BatchLLM:
     def __init__(self, max_requests):
         self.max_requests, self.requests, self.calls = max_requests, 0, []
 
-    def json_call(self, system, user, schema, max_tokens=0):
+    def json_call(self, system, user, schema, max_tokens=0, task="collect"):
         import re
 
         if self.requests >= self.max_requests:

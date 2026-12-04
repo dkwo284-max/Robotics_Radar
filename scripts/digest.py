@@ -83,7 +83,7 @@ def make(changes: list[dict], news: list[dict], llm: Gemini, today: str) -> dict
         user += "\n\n[소식]\n" + ("\n".join(f"[{x['id']}] {x['date']} {x.get('title_ko') or x['title']} — {x.get('summary_ko', '')}"
                                            f" (중요도 {x.get('importance', 1)}, 대상 {','.join(role_of(x))})" for x in nw) or "(없음)")
         try:
-            roles = llm.json_call(SYSTEM, user, SCHEMA, max_tokens=4000)
+            roles = llm.json_call(SYSTEM, user, SCHEMA, max_tokens=4000, task="insight")
             for r in ROLES:
                 roles[r]["bullets"] = [{"text": b["text"][:120], "refs": [i for i in b.get("refs", []) if i in ids][:3],
                                         **({"text_en": b["text_en"].strip()[:200]} if str(b.get("text_en") or "").strip() else {})}
