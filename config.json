@@ -324,6 +324,31 @@
     "hyundai": "현대차(BD 모회사)",
     "procore": "Procore(DroneDeploy 인수)"
   },
+  "supplier_tickers": {
+    "에스비비테크": "389500.KQ",
+    "삼현": "437730.KQ",
+    "로보티즈": "108490.KQ",
+    "LG전자": "066570.KS",
+    "삼성전기": "009150.KS",
+    "LG이노텍": "011070.KS",
+    "LG에너지솔루션": "373220.KS",
+    "삼성SDI": "006400.KS",
+    "Harmonic Drive": "6324.T",
+    "Leaderdrive": "688017.SS",
+    "Hengli": "601100.SS",
+    "Inovance": "300124.SZ",
+    "Sanhua": "002050.SZ",
+    "Tuopu": "601689.SS",
+    "Orbbec": "688322.SS",
+    "Renishaw": "RSW.L",
+    "Schaeffler": "SHA0.DE",
+    "Kollmorgen": "RRX"
+  },
+  "supplier_notes": {
+    "Kollmorgen": "Regal Rexnord(모회사)",
+    "LG전자": "악시움 액추에이터",
+    "Hengli": "Hengli Hydraulic"
+  },
   "llm": {
     "models": [
       "gemini-3.8-flash-lite",

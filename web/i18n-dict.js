@@ -1038,6 +1038,17 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "선전시 발표, 보유 등록 특허(로봇 전반)": "Shenzhen government release, granted patents held (robotics overall)",
 "위와 집계 기준이 다름": "counted differently from above",
 "한국어로 보기": "한국어로 보기",
+"부품 공급사 주가·실적 일정": "Parts suppliers: share prices & earnings dates",
+"IPO 일정 기록": "IPO timeline",
+"기록된 IPO 일정이 없습니다": "No IPO events recorded",
+"예정": "upcoming",
+" · 실적 발표일: IR 확인": " · Earnings date: check IR page",
+"감속기·모터·센서 등 부품 공급사(국내 후보·기존 강자) {n}곳 · 1주·1개월 변화 (Yahoo Finance, 매일 갱신) · 실적 발표일 {n}곳 확인": "{n} parts suppliers (Korean candidates & incumbents: reducers, motors, sensors…) · 1-week/1-month change (Yahoo Finance, daily) · earnings dates found for {n}",
+"감속기·모터·센서 등 부품 공급사(국내 후보·기존 강자) {n}곳 · 1주·1개월 변화 (Yahoo Finance, 매일 갱신) · 실적 발표일 자동 확인 안 됨 — 각 회사 IR 페이지 확인": "{n} parts suppliers (Korean candidates & incumbents: reducers, motors, sensors…) · 1-week/1-month change (Yahoo Finance, daily) · earnings dates not available automatically — check each company's IR page",
+"Regal Rexnord(모회사)": "Regal Rexnord (parent)",
+"악시움 액추에이터": "Axium actuator",
+" · 📅 실적 {n}/{n}": " · 📅 earnings {n}/{n}",
+" · 📅 다음 실적 {n}/{n}": " · 📅 next earnings {n}/{n}",
 "일정이 {n} 양산 → {n} 인도로 조정": "Schedule adjusted: {n} production → {n} deliveries"
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"손": 1, "축": 1, "건": 1, "곳": 1, "편": 1, "값": 1, "인도 시작": 1});

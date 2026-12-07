@@ -1,5 +1,5 @@
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -348,3 +348,41 @@ def test_pending_and_ai_tries_are_reported():
     assert out["pending"] == len(out["items"]) > 0 and out["ai_tries"] == {"day": "2026-11-06", "n": 2}
     ok = news.update_news(_news_cfg(), {}, COMPANIES, _BatchLLM(max_requests=3), client=_FakeClient(), first_of_day=True, ai_day="2026-11-06")
     assert ok["pending"] == 0
+
+
+def test_supplier_prices_and_earnings_date_soft_fail():
+    import httpx as hx
+
+    import prices
+
+    ts = [1_790_000_000 + i * 86400 for i in range(30)]
+    chart = {"chart": {"result": [{"meta": {"currency": "KRW"}, "timestamp": ts, "indicators": {"quote": [{"close": [1000 + i for i in range(30)]}]}}]}}
+    future = int(datetime(2027, 1, 20, tzinfo=timezone.utc).timestamp())
+    past = int(datetime(2026, 10, 20, tzinfo=timezone.utc).timestamp())
+
+    def ok(req):
+        u = str(req.url)
+        if "getcrumb" in u:
+            return hx.Response(200, text="abcDEF123")
+        if "quoteSummary" in u:
+            return hx.Response(200, json={"quoteSummary": {"result": [{"calendarEvents": {"earnings": {"earningsDate": [{"raw": past}, {"raw": future}]}}}]}})
+        if "fc.yahoo.com" in u:
+            return hx.Response(404)
+        return hx.Response(200, json=chart)
+
+    cfg = {"tickers": {}, "supplier_tickers": {"에스비비테크": "389500.KQ"}, "supplier_notes": {}}
+    out = prices.update_prices(cfg, {}, client=hx.Client(transport=hx.MockTransport(ok)), today="2026-12-07")
+    s = out["suppliers"]["에스비비테크"]
+    assert s["symbol"] == "389500.KQ" and s["last"] == 1029 and "spark" not in s
+    assert s["earnings"] == "2027-01-20"                                             # 지난 발표일은 건너뛰고 다음 것
+
+    def blocked(req):
+        u = str(req.url)
+        if "fc.yahoo.com" in u or "getcrumb" in u:
+            return hx.Response(403, text="Forbidden")
+        return hx.Response(200, json=chart)
+
+    again = prices.update_prices(cfg, out, client=hx.Client(transport=hx.MockTransport(blocked)), today="2026-12-07")
+    assert again["suppliers"]["에스비비테크"]["earnings"] == "2027-01-20"           # 인증 막히면 지난 값 유지
+    later = prices.update_prices(cfg, out, client=hx.Client(transport=hx.MockTransport(blocked)), today="2027-02-01")
+    assert "earnings" not in later["suppliers"]["에스비비테크"]                      # 지난 날짜는 지움(지어내지 않음)

@@ -617,6 +617,7 @@ def build(history: dict | None = None) -> tuple[dict, list[str]]:
         "auto_rejected": autoapply.rejected(),
         "playbook": playbook.build(companies, news.get("items", []), date.today().isoformat(), history),
         "quotes": prices.get("quotes", {}),
+        "supplier_quotes": prices.get("suppliers", {}),
         "alerts": alerts(companies, news, prices, moves, today),
         "strategy": strategy,
         "warnings": warnings,
