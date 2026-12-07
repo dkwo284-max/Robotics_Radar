@@ -1,6 +1,20 @@
 {
 "items":[
 {
+"date":"2026-12-07",
+"kind":"fact",
+"company":"xpeng",
+"field":"price",
+"title":"샤오펑 아이언 판매가 $44,740 → $44,000",
+"roles":[
+"exec",
+"strategy",
+"engineer"
+],
+"frm":44740,
+"to":44000
+},
+{
 "date":"2026-12-03",
 "kind":"fact",
 "company":"xpeng",

@@ -31,18 +31,28 @@
   "xpeng|price": {
    "company": "xpeng",
    "field": "price",
-   "v": 44740,
+   "v": 44000,
    "as_of": "2026-12",
    "kind": "reported",
-   "note": "자동 반영 — 보도 3건이 같은 값(샤오펑 휴머노이드 로봇의 판매가와 일치합니다.)",
-   "src": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTFZLSkRrREZaRXc1a2tLdkpET2dxX0xacXFZTWNPel82X0VJYy1xZXplOTZwSG1JaEwwLWszTllkZG1SR0VGQ05wa25helJkaXM3ZTFSSFUzSEpjLVlpZm8yN0NNUG1NbG9ZbUU5OXRZNHQ1NXhQQlRHT29ma2ZOM3F2X0dhOXpH?oc=5",
+   "note": "자동 반영 — 보도 4건이 같은 값(샤오펑 아이언 휴머노이드 로봇의 판매가와 일치합니다.)",
+   "src": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5ldmUzQTVfcy1IRDQ4aE1iY21mMGQ5UHZyYnZsRTlTQzVVc1Z0cmxzWkxXMUttX2pGN0w4T0Fqb2d0aDJjaU9ZUHRSUExGaVl1MXl2LXZkMnZfTXFTajkyeG9rUQ?oc=5",
    "auto": {
-    "date": "2026-12-03",
+    "date": "2026-12-07",
     "prev": {
      "v": null,
      "as_of": null
     },
     "sources": [
+     {
+      "title": "샤오펑 아이언 로봇 가격 4만 4000달러 이상 책정",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5ldmUzQTVfcy1IRDQ4aE1iY21mMGQ5UHZyYnZsRTlTQzVVc1Z0cmxzWkxXMUttX2pGN0w4T0Fqb2d0aDJjaU9ZUHRSUExGaVl1MXl2LXZkMnZfTXFTajkyeG9rUQ?oc=5",
+      "date": "2026-12-06"
+     },
+     {
+      "title": "샤오펑, 아이언 휴머노이드 가격 30만 위안 이상 책정",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTDdEdEpRVVgyU1piandkYThtaE1YY245VFUwalVYZmZqVkRsM003WDJZMzA5dkl6Nk8wS0pnaGcxbS1CU2ZfM1pmVW9HT2tDd0tmY3ZZUWdJc2lhSWhERHdDSXFwVlhBU1I5aTI0emJnSTJwQXNXdmplQmhDdjB5MFdRWlVBZmxEVHN5Q2ZjSGlwdEtlX3BVYUZIM2pxMDlGX0hrMXE1dFN2MlZnaDFzZ0lR?oc=5",
+      "date": "2026-12-05"
+     },
      {
       "title": "샤오펑, 로봇 가격 4만 4740달러 및 마진율 공개",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTFZLSkRrREZaRXc1a2tLdkpET2dxX0xacXFZTWNPel82X0VJYy1xZXplOTZwSG1JaEwwLWszTllkZG1SR0VGQ05wa25helJkaXM3ZTFSSFUzSEpjLVlpZm8yN0NNUG1NbG9ZbUU5OXRZNHQ1NXhQQlRHT29ma2ZOM3F2X0dhOXpH?oc=5",
@@ -52,11 +62,6 @@
       "title": "샤오펑, 휴머노이드 가격 4만 5천 달러 책정",
       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQ0RYdzhTdDhUTGRIcVh2d0NIbUliOFlRX2RUOVJLUEp6bTBSSWphX0U0SE5yVGhLNHVmOG11cExEVUpVWTVtTllneWhNcGJGbURUREJQejk3WmJTN1pGNlNNeHQ5LXRiUzNfZVRfZ2ROQ0JtU1lHb2tsZDVJc2Jtb0Z0NFdEeU5RLVFSSUJ2M3o1TFl2QkowTEVCMGtObTA?oc=5",
       "date": "2026-12-03"
-     },
-     {
-      "title": "샤오펑 아이언, 30만 위안 이상 판매 및 로봇 수익 목표 제시",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5NQTcydFZ5c29WMmlkdHRLV2FlNEl3RmN2cGp6Q1BGN0FnbkVDdVRzTnozSklreF9hR3AzVGk1QW9hV1lYU0FwNG9XeHdWelJEa1RPdU9obnhBYWJOaUVTYTgwaEg0ZjhibDFRaGtLX3RKUXkxNmc?oc=5",
-      "date": "2026-12-01"
      }
     ]
    }
@@ -82,6 +87,11 @@
    "date": "2026-12-03",
    "ok": false,
    "reason": "기사 속 60억 위안은 9억 달러인데 90억 달러로 오기되었습니다."
+  },
+  "xpeng|price|44000": {
+   "date": "2026-12-07",
+   "ok": true,
+   "reason": "샤오펑 아이언 휴머노이드 로봇의 판매가와 일치합니다."
   }
  }
 }
