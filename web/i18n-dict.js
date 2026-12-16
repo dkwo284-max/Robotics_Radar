@@ -1052,3 +1052,10 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "일정이 {n} 양산 → {n} 인도로 조정": "Schedule adjusted: {n} production → {n} deliveries"
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"손": 1, "축": 1, "건": 1, "곳": 1, "편": 1, "값": 1, "인도 시작": 1});
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"지남": "Past",
+"분기·반기·연 단위 시점": "Quarter / half / year timing",
+"지남 = 시점이 지났는데 아직 계획": "Past = date passed, still planned",
+"목록으로 보기": "Show as list",
+"시점 지남(확인 필요)": "date passed (check)"
+});

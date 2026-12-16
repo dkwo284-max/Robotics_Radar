@@ -97,6 +97,39 @@ section > h2 { margin: 0 0 2px; font-size: 1.05rem; font-weight: 700; display: f
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); width: 100%; background: transparent; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; }
 .row:first-child { border-top: 0; }
 button.row { cursor: pointer; }
+/* 앞으로 12개월 마일스톤 타임라인 (msTimeline) */
+.mst { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 8px 10px 10px; box-shadow: var(--card-shadow); }
+.mst-h, .mst-r { display: grid; grid-template-columns: minmax(58px, 7.2em) minmax(0, 1fr); gap: 8px; align-items: start; }
+.mst-r { padding: 4px 0; border-top: 1px solid var(--line); }
+.mst-co { font: inherit; font-size: .78rem; font-weight: 600; text-align: left; background: none; border: 0; padding: 4px 0 0; color: inherit; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mst-axis { position: relative; height: 30px; }
+.mst-yr { position: absolute; top: 0; font-size: .66rem; font-weight: 700; color: var(--muted); font-family: var(--font-data); padding-left: 3px; white-space: nowrap; }
+.mst-yr.end { padding: 0 4px 0 0; border-right: 1px solid var(--line); }
+.mst-m { position: absolute; bottom: 2px; text-align: center; font-size: .66rem; color: var(--muted); font-family: var(--font-data); }
+.mst-m.past { font-family: var(--font-body); font-size: .58rem; white-space: nowrap; letter-spacing: -.02em; }
+.mst-m.jan { color: var(--ink); font-weight: 700; }
+.mst-track { position: relative; min-height: 24px; background-image: linear-gradient(to right, color-mix(in oklab, var(--warn) 9%, transparent) 0 calc(100% / 13), transparent calc(100% / 13)), repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 13)); }
+.mst-now { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--accent); opacity: .5; pointer-events: none; }
+.mst-it { position: absolute; height: 20px; margin-top: 2px; display: flex; align-items: center; gap: 3px; padding: 0 4px; border-radius: 6px; border: 1px solid color-mix(in oklab, var(--accent) 50%, transparent); background: color-mix(in oklab, var(--accent) 13%, var(--surface)); color: inherit; font: inherit; font-size: .68rem; overflow: hidden; white-space: nowrap; cursor: pointer; text-align: left; }
+.mst-it .mst-ic { flex: none; font-size: .74rem; line-height: 1; }
+.mst-it.mst-sp:not(:has(.mst-tx)) { justify-content: center; padding: 0; }
+.mst-it .mst-tx { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mst-it.mst-pt { justify-content: center; padding: 0; background: none; border-color: transparent; overflow: visible; }
+.mst-it.mst-pt .mst-ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 1px solid color-mix(in oklab, var(--accent) 50%, transparent); font-size: .68rem; }
+.mst-it.mst-del { border: 1.5px solid var(--bad); background: color-mix(in oklab, var(--bad) 12%, var(--surface)); }
+.mst-it.mst-pt.mst-del { background: none; border-color: transparent; } .mst-it.mst-pt.mst-del .mst-ic { border: 1.5px solid var(--bad); }
+.mst-it.mst-past .mst-ic { border: 1.5px dashed var(--warn); }
+.mst-it.mst-cl { border-left-style: dashed; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.mst-it.mst-cr { border-right-style: dashed; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.mst-it:hover, .mst-it:focus-visible { filter: brightness(.97); outline: 2px solid var(--accent); outline-offset: 1px; z-index: 1; }
+.mst-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; font-size: .72rem; color: var(--muted); }
+.mst-leg span { display: inline-flex; align-items: center; gap: 4px; }
+.mst-leg .mst-k { display: inline-block; width: 16px; height: 9px; border-radius: 3px; border: 1px solid color-mix(in oklab, var(--accent) 50%, transparent); background: color-mix(in oklab, var(--accent) 13%, var(--surface)); }
+.mst-leg .mst-k.mst-del { border: 1.5px solid var(--bad); background: color-mix(in oklab, var(--bad) 12%, var(--surface)); }
+.mst-leg .mst-k.mst-past { width: 10px; height: 10px; border-radius: 50%; border: 1.5px dashed var(--warn); background: none; }
+.mst-leg .mst-k.mst-now-k { width: 2px; height: 12px; border: 0; border-radius: 0; background: var(--accent); opacity: .6; }
+.ms-more { margin-top: 8px; } .ms-more > summary { cursor: pointer; font-size: .82rem; color: var(--muted); padding: 4px 2px; } .ms-more[open] > summary { margin-bottom: 6px; }
+
 button.row:hover { background: var(--raised); }
 .row .t { font-weight: 600; font-size: 0.93rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row .s { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); }
@@ -490,7 +523,7 @@ details.fold[open] > summary::after { content: "접기"; }
 .pb-tl ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
 </style>
 <script>window.I18N_CFG = { key: "robotics-radar:lang", title: "Robotics Radar" };</script>
-<script src="./i18n-dict.js?v=3"></script>
+<script src="./i18n-dict.js?v=4"></script>
 <script src="./i18n.js?v=4"></script>
 <style>.lang-slot{display:inline-flex;align-items:center;flex:none}.lang-slot .i18n-btn{color:var(--muted,inherit)}</style>
 </head>
@@ -642,7 +675,8 @@ details.fold[open] > summary::after { content: "접기"; }
       <section>
         <h2>앞으로 12개월 마일스톤</h2>
         <p class="sub">양산·배치·제품·상장 계획</p>
-        <div class="list" id="next12"></div>
+        <div id="next12-tl"></div>
+        <details class="ms-more" id="next12-more"><summary>목록으로 보기</summary><div class="list" id="next12"></div></details>
       </section>
       <section id="cal-sec">
         <h2>앞으로 90일 마일스톤</h2>
@@ -1095,6 +1129,69 @@ const ROLE_BY_TYPE = { funding: ["exec"], ipo: ["exec"], policy: ["exec"], org: 
 const ALL_ROLES = ["exec", "strategy", "engineer"];
 const roleOf = (x) => (x.ai ? (x.audience?.length ? x.audience : ROLE_BY_TYPE[x.type] || []) : ALL_ROLES);  // AI 분류 전에는 대상을 모르므로 모두에게
 // 목록이 한쪽만 길어지지 않게 n건만 보이고 나머지는 펼쳐 본다
+/* 앞으로 12개월 마일스톤 — 회사×월 타임라인. 월 단위 시점은 아이콘 점, 분기·반기·연 단위는 그 기간 막대.
+   지연은 빨간 테두리, 시점이 지났는데 아직 '계획'인 것은 맨 왼쪽 '지남' 칸(주황 점선). 누르면 그 회사 상세. */
+const RM_ICON = { production: "🏭", deploy: "🚚", product: "🤖", ipo: "📈", funding: "💰", partner: "🤝", org: "🏢" };
+function rmSpan(when, y0, m0) {
+  const m = String(when || "").match(/^(\d{4})(?:-(H1|H2|Q[1-4]|\d{2}))?/);
+  if (!m) return null;
+  const y = +m[1], x = m[2];
+  const [a, b] = !x ? [1, 12] : x === "H1" ? [1, 6] : x === "H2" ? [7, 12] : x[0] === "Q" ? [(+x[1] - 1) * 3 + 1, (+x[1] - 1) * 3 + 3] : [+x, +x];
+  const base = (y - y0) * 12 - m0;
+  return { s: base + a - 1, e: base + b - 1, unit: !x ? "y" : x[0] === "H" ? "h" : x[0] === "Q" ? "q" : "m" };
+}
+function msTimeline(items) {
+  const now = new Date(), y0 = now.getFullYear(), m0 = now.getMonth(), N = 12;
+  const rows = new Map();
+  for (const r of items) {
+    const sp = rmSpan(r.when, y0, m0);
+    if (!sp || sp.s > N - 1) continue;
+    const past = sp.e < 0;
+    const it = { r, past, s: past ? -1 : Math.max(0, sp.s), e: past ? -1 : Math.min(N - 1, sp.e), clipL: !past && sp.s < 0, clipR: sp.e > N - 1, point: past || sp.unit === "m" };
+    if (!rows.has(r.c.id)) rows.set(r.c.id, { c: r.c, its: [] });
+    rows.get(r.c.id).its.push(it);
+  }
+  if (!rows.size) return "";
+  const W = 100 / (N + 1), X = (i) => (i + 1) * W;   // 0번 칸은 '지남'
+  const lh = 24;
+  const list = [...rows.values()].map((row) => {
+    row.its.sort((a, b) => a.s - b.s || b.e - a.e);
+    const lanes = [];
+    for (const it of row.its) {
+      const end = it.point ? it.s : it.e;
+      let k = lanes.findIndex((le) => le < it.s);
+      if (k < 0) { k = lanes.length; lanes.push(end); } else lanes[k] = end;
+      it.lane = k;
+    }
+    row.lanes = Math.max(1, lanes.length);
+    row.first = Math.min(...row.its.map((it) => it.s));
+    return row;
+  }).sort((a, b) => a.first - b.first || String(a.c.name_ko).localeCompare(String(b.c.name_ko), "ko"));
+  const months = Array.from({ length: N }, (_, i) => new Date(y0, m0 + i, 1));
+  const years = [];
+  months.forEach((d, i) => { if (i === 0 || d.getMonth() === 0) years.push([i, d.getFullYear()]); });
+  const dim = new Date(y0, m0 + 1, 0).getDate();
+  const nowX = X(0) + W * ((now.getDate() - 0.5) / dim);
+  const types = [...new Set(list.flatMap((row) => row.its.map((it) => it.r.type)))];
+  const hasDel = list.some((row) => row.its.some((it) => it.r.status === "delayed")), hasPast = list.some((row) => row.its.some((it) => it.past));
+  const item = (it) => {
+    const r = it.r, del = r.status === "delayed";
+    const lab = `${r.c.name_ko} · ${r.when} · ${TYPE_RM[r.type] || r.type} · ${r.title}${del ? " · 지연" : it.past ? " · 시점 지남(확인 필요)" : ""}`;
+    const cls = `mst-it ${it.point ? "mst-pt" : "mst-sp"}${del ? " mst-del" : ""}${it.past ? " mst-past" : ""}${it.clipL ? " mst-cl" : ""}${it.clipR ? " mst-cr" : ""}`;
+    const L = X(it.s), Wd = it.point ? W : (it.e - it.s + 1) * W;
+    return `<button type="button" class="${cls}" data-co="${esc(r.c.id)}" style="left:${L.toFixed(3)}%;width:${Wd.toFixed(3)}%;top:${it.lane * lh}px" title="${esc(lab)}" aria-label="${esc(lab)}"><span class="mst-ic" aria-hidden="true">${RM_ICON[r.type] || "•"}</span>${it.point || it.e - it.s < 1 ? "" : `<span class="mst-tx">${esc(r.title)}</span>`}</button>`;
+  };
+  return `<div class="mst">
+    <div class="mst-h"><span></span><div class="mst-axis" aria-hidden="true">
+      ${years.map(([i, y], k) => k === 0 && years[1] && years[1][0] < 3 ? `<span class="mst-yr end" style="right:${(100 - X(years[1][0])).toFixed(3)}%">${y}</span>` : `<span class="mst-yr" style="left:${X(i).toFixed(3)}%">${y}</span>`).join("")}
+      <span class="mst-m past" style="left:0;width:${W.toFixed(3)}%">지남</span>
+      ${months.map((d, i) => `<span class="mst-m${d.getMonth() === 0 ? " jan" : ""}" style="left:${X(i).toFixed(3)}%;width:${W.toFixed(3)}%">${d.getMonth() + 1}</span>`).join("")}
+    </div></div>
+    ${list.map((row) => `<div class="mst-r"><button type="button" class="mst-co" data-co="${esc(row.c.id)}" title="${esc(row.c.name_ko)}">${esc(row.c.name_ko)}</button>
+      <div class="mst-track" style="height:${row.lanes * lh}px"><i class="mst-now" style="left:${nowX.toFixed(3)}%" aria-hidden="true"></i>${row.its.map(item).join("")}</div></div>`).join("")}
+    <p class="mst-leg">${types.map((t) => `<span>${RM_ICON[t] || "•"} ${esc(TYPE_RM[t] || t)}</span>`).join("")}<span><i class="mst-k mst-sp"></i>분기·반기·연 단위 시점</span>${hasDel ? `<span><i class="mst-k mst-del"></i>지연</span>` : ""}${hasPast ? `<span><i class="mst-k mst-past"></i>지남 = 시점이 지났는데 아직 계획</span>` : ""}<span><i class="mst-k mst-now-k"></i>오늘</span></p>
+  </div>`;
+}
 function foldRows(rows, n = 10) {
   if (rows.length <= n) return rows.join("");
   return `${rows.slice(0, n).join("")}<details class="more"><summary>나머지 ${rows.length - n}건 ${"펼쳐 보기"}</summary>${rows.slice(n).join("")}</details>`;
@@ -1759,6 +1856,8 @@ function renderStrategyBrief() {
   $("#track").innerHTML = foldRows(T.rows.map((r) => `<button class="row" data-co="${esc(r.company)}"><span class="t"><b>${esc(byId[r.company]?.name_ko || r.company)}</b> <span class="muted" style="font-size:.78rem">${esc(r.exec_note || "")}</span></span>
     <span class="r"><span class="num">${r.exec}/20</span>${r.target_pct != null ? ` <span class="b reported" title="누적 출하 ÷ 2026 목표">목표 대비 ${r.target_pct}%</span>` : ""}</span>
     <span class="s" style="grid-column:1/-1;display:flex;align-items:center;gap:8px"><span style="display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--raised);width:${Math.round(((r.done + r.delayed + r.overdue + r.planned) / trMax) * 100)}%;min-width:40px">${seg(r.done, "var(--good)")}${seg(r.delayed, "var(--bad)")}${seg(r.overdue, "var(--warn)")}${seg(r.planned, "var(--muted)")}</span><span>달성 ${r.done} · 지연 ${r.delayed} · 시점 경과 ${r.overdue} · 예정 ${r.planned}</span></span></button>`)) || '<div class="empty">로드맵이 있는 기업이 없습니다</div>';
+  $("#next12-tl").innerHTML = msTimeline(next);
+  $("#next12-more").querySelector("summary").textContent = `목록으로 보기 (${next.length}건)`;
   $("#next12").innerHTML = foldRows(next.map((r) => `<button class="row" data-co="${esc(r.c.id)}"><span class="t ${r.status === "delayed" ? "st-delayed" : ""}">${esc(r.title)}</span><span class="r mono muted" style="font-size:.74rem">${esc(r.when)}</span><span class="s">${esc(r.c.name_ko)} · ${TYPE_RM[r.type] || r.type}</span></button>`));
 }
 
