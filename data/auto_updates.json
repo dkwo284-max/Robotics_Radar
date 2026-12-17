@@ -65,6 +65,34 @@
      }
     ]
    }
+  },
+  "pi|valuation": {
+   "company": "pi",
+   "field": "valuation",
+   "v": 20600,
+   "as_of": "2026-12",
+   "kind": "reported",
+   "note": "자동 반영 — 보도 2건이 같은 값(피지컬 인텔리전스의 최신 투자 유치 기업가치입니다.)",
+   "src": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPR3NCTkZHajVHeGYtNTBTeXRVVkstRi1qcWNCMVR1NU1VbkxjSDZPVzh3aTAtNElEdXBiR0h1VG5ITTV2aGo1T1RfbHVCdVF1cm5reUJqOGVHVGp4Y2F4ai1CWDRpRDlkajF5UndoSHFzLWxNSWtyQTNhX245dnM3ZEkyc0V0NGpUUFhDRg?oc=5",
+   "auto": {
+    "date": "2026-12-17",
+    "prev": {
+     "v": 5600,
+     "as_of": "2025-11"
+    },
+    "sources": [
+     {
+      "title": "피지컬 인텔리전스, 기업가치 206억 달러로 15억 달러 이상 유치",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPR3NCTkZHajVHeGYtNTBTeXRVVkstRi1qcWNCMVR1NU1VbkxjSDZPVzh3aTAtNElEdXBiR0h1VG5ITTV2aGo1T1RfbHVCdVF1cm5reUJqOGVHVGp4Y2F4ai1CWDRpRDlkajF5UndoSHFzLWxNSWtyQTNhX245dnM3ZEkyc0V0NGpUUFhDRg?oc=5",
+      "date": "2026-12-17"
+     },
+     {
+      "title": "피지컬 인텔리전스, 매출 없이 기업가치 200억 달러 임박",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWExSTmZ6Tk1ZOFE1bjA5MUNnVUItZGE5UmoxbW9LZjA1cy1yOGZRQk80YkNWVVpXWXZJYkFOckpEQVJsNlhnRGFnNEhYbDhQdEkta2hjTW9seE84WEptdVB3WGlicEI3VGtmUHNLczVYeGxPd3AyaGdod1hlbEhhQmppM0dxMnotM1pBYU14OHdtdUY0bnZQR2dLNjJqUDcteFp6dWxrX0x3VHZU?oc=5",
+      "date": "2026-10-29"
+     }
+    ]
+   }
   }
  },
  "checked": {
@@ -92,6 +120,11 @@
    "date": "2026-12-07",
    "ok": true,
    "reason": "샤오펑 아이언 휴머노이드 로봇의 판매가와 일치합니다."
+  },
+  "pi|valuation|20600": {
+   "date": "2026-12-17",
+   "ok": true,
+   "reason": "피지컬 인텔리전스의 최신 투자 유치 기업가치입니다."
   }
  }
 }
