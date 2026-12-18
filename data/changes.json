@@ -1,6 +1,18 @@
 {
 "items":[
 {
+"date":"2026-12-18",
+"kind":"fact",
+"company":"pi",
+"field":"valuation",
+"title":"피지컬 인텔리전스 밸류 $20.6B → $20.0B",
+"roles":[
+"exec"
+],
+"frm":20600,
+"to":20000
+},
+{
 "date":"2026-12-17",
 "kind":"fact",
 "company":"pi",

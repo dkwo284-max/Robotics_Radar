@@ -69,18 +69,23 @@
   "pi|valuation": {
    "company": "pi",
    "field": "valuation",
-   "v": 20600,
+   "v": 20000,
    "as_of": "2026-12",
    "kind": "reported",
-   "note": "자동 반영 — 보도 2건이 같은 값(피지컬 인텔리전스의 최신 투자 유치 기업가치입니다.)",
-   "src": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPR3NCTkZHajVHeGYtNTBTeXRVVkstRi1qcWNCMVR1NU1VbkxjSDZPVzh3aTAtNElEdXBiR0h1VG5ITTV2aGo1T1RfbHVCdVF1cm5reUJqOGVHVGp4Y2F4ai1CWDRpRDlkajF5UndoSHFzLWxNSWtyQTNhX245dnM3ZEkyc0V0NGpUUFhDRg?oc=5",
+   "note": "자동 반영 — 보도 3건이 같은 값(해당 기업의 최신 투자 유치 기업가치에 부합합니다.)",
+   "src": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOR3Vkd3BNNGJsMkFUeGFtNGlsREhpREczaU0wbEJaWHlJWXRBRV83eXI0ajZZSXhDMlJzelFTMWtvSGF6Y3F2U2pwcDdlbVNoOEMtckNqSE9QVGRUNUxEUllYdUtYb012YkZDeGMyYWs0N0ZsT0I1UVpVSGs4VUswd3dPcWJ5NzlFTjc4WEdObXByLVVkTDQ0a2pfbUVBZ1plcGdrOWRqUXRWSmVsYnNyT3lJNHIxRUlkSHBCVm5hWWxXMHNha1Qxb2xpSVc3TW9mMDAxU1IwOTlzYmhMUlEwazM2dw?oc=5",
    "auto": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "prev": {
      "v": 5600,
      "as_of": "2025-11"
     },
     "sources": [
+     {
+      "title": "피지컬 인텔리전스, 101억 위안 조달에 기업가치 1400억 위안 육박",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOR3Vkd3BNNGJsMkFUeGFtNGlsREhpREczaU0wbEJaWHlJWXRBRV83eXI0ajZZSXhDMlJzelFTMWtvSGF6Y3F2U2pwcDdlbVNoOEMtckNqSE9QVGRUNUxEUllYdUtYb012YkZDeGMyYWs0N0ZsT0I1UVpVSGs4VUswd3dPcWJ5NzlFTjc4WEdObXByLVVkTDQ0a2pfbUVBZ1plcGdrOWRqUXRWSmVsYnNyT3lJNHIxRUlkSHBCVm5hWWxXMHNha1Qxb2xpSVc3TW9mMDAxU1IwOTlzYmhMUlEwazM2dw?oc=5",
+      "date": "2026-12-18"
+     },
      {
       "title": "피지컬 인텔리전스, 기업가치 206억 달러로 15억 달러 이상 유치",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPR3NCTkZHajVHeGYtNTBTeXRVVkstRi1qcWNCMVR1NU1VbkxjSDZPVzh3aTAtNElEdXBiR0h1VG5ITTV2aGo1T1RfbHVCdVF1cm5reUJqOGVHVGp4Y2F4ai1CWDRpRDlkajF5UndoSHFzLWxNSWtyQTNhX245dnM3ZEkyc0V0NGpUUFhDRg?oc=5",
@@ -125,6 +130,11 @@
    "date": "2026-12-17",
    "ok": true,
    "reason": "피지컬 인텔리전스의 최신 투자 유치 기업가치입니다."
+  },
+  "pi|valuation|20000": {
+   "date": "2026-12-18",
+   "ok": true,
+   "reason": "해당 기업의 최신 투자 유치 기업가치에 부합합니다."
   }
  }
 }
