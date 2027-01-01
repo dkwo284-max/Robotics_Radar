@@ -25,6 +25,22 @@ def _fv(c: dict, k: str):
     return f.get("v") if isinstance(f, dict) else None
 
 
+def _units_en(v) -> str:
+    return "undisclosed" if v is None else f"{int(v):,} units"
+
+
+# 영어 화면용 상세. 한국어로만 적힌 근거 문구는 빼고 수치와 조언만 담는다
+DETAIL_EN = {
+    "S1": lambda c, L: f"Units to date: {_units_en(_fv(c, 'cum_units'))}. {L['name']}, #1 in production, has {_units_en(_fv(L, 'cum_units'))}. The production score rises only when shipments run past 100 every quarter, not with small trials.",
+    "S2": lambda c, L: f"Capacity: {_units_en(_fv(c, 'capacity'))}. Show a dedicated line that is running and its hourly output, not just a plan.",
+    "S3": lambda c, L: "Demand is proven only by paying customers outside the parent and its affiliates.",
+    "E1": lambda c, L: f"{sum(1 for r in c.get('roadmap', []) if r.get('status') == 'planned')} scheduled items remain. Finishing them as announced is the fastest route.",
+    "E2": lambda c, L: f"#1 on execution: {L['name']}. Trust points come when outsiders can check results against announcements.",
+    "C1": lambda c, L: "Make the funding for production clear through outside investment, a listing or a capital increase.",
+    "T1": lambda c, L: f"#1 on technology: {L['name']}. Working with hands separates the scores more than walking does.",
+    "T2": lambda c, L: "Drive units are more than half of the cost. Securing them reliably is what delivers both price and performance.",
+}
+
 # 행동 틀: (id, 축, 비중, 시점(개월), 제목, 상세(기업 c·축 1위 L 로 채움), 모회사 지원, 모회사가 없을 때, 위험, 진척을 찾을 낱말)
 TEMPLATES = [
     ("S1", "scale", 0.40, 12, "실제 출하 실적을 만들고 숫자로 공개",
@@ -117,7 +133,7 @@ def for_company(c: dict, companies: list[dict], news: list[dict], today: str, hi
             left -= gain
             if gain <= 0:
                 continue
-            actions.append({"id": aid, "axis": k, "title": title, "detail": detail(c, L), "gain": gain, "months": months,
+            actions.append({"id": aid, "axis": k, "title": title, "detail": detail(c, L), "detail_en": DETAIL_EN[aid](c, L), "gain": gain, "months": months,
                             "support": sup if parent else alt, "has_parent": bool(parent),
                             "precedent": {"company": L["id"], "text": L["scores"][k][1]}, "risk": risk,
                             "progress": _progress(c, parent, kws, news, today)})

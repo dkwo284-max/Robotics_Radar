@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import sys
 from pathlib import Path
 
@@ -77,7 +78,7 @@ def test_freshness_flags_old_values_and_treats_bare_year_as_december():
 
 def test_sales_board_prefers_gap_parts_and_penalises_in_house_parts():
     out, _ = build.build()
-    board = out["sales_board"]
+    board = out["korea_board"]
     assert board and board[0]["score"] == 100 and len({r["company"] for r in board}) >= 4
     assert all(sum(1 for r in board if r["company"] == c) <= 2 for c in {r["company"] for r in board})
     assert all(not r["in_house"] or r["score"] < 100 for r in board)
@@ -103,12 +104,27 @@ def test_score_history_single_snapshot_dropped():
 
 def test_sales_board_news_30d_counts_recent_company_news():
     out, _ = build.build()
-    news = [{"date": out["as_of"], "companies": [out["sales_board"][0]["company"]]}]
-    rows = build.sales_board([c for c in out["companies"] if c["id"] == out["sales_board"][0]["company"]][:1] + out["companies"][1:],
+    news = [{"date": out["as_of"], "companies": [out["korea_board"][0]["company"]]}]
+    rows = build.sales_board([c for c in out["companies"] if c["id"] == out["korea_board"][0]["company"]][:1] + out["companies"][1:],
                              out["bom"]["items"], news, out["as_of"], limit=5)
     assert rows and rows[0]["news_30d"] >= 1
 
 
-def test_korea_board_is_larger_than_home_sales_board():
+def test_track_is_judged_by_today_not_by_curation_date():
+    """큐레이션 기준일(2026-10)로 세면 이미 끝난 2026년 계획이 '앞으로 남은 일정'으로 보인다."""
     out, _ = build.build()
-    assert len(out["korea_board"]) >= len(out["sales_board"])
+    today = datetime.now(timezone.utc).date().isoformat()
+    assert out["track"]["as_of"] == today
+    assert all(x["end"] >= today for x in out["track"]["upcoming"]) and all(x["end"] < today for x in out["track"]["overdue"])
+
+
+def test_split_keeps_every_key_and_week_summary_matches_news():
+    out, _ = build.build()
+    today = out["news"][0]["date"]
+    core, rest = build.split_out(out, today)
+    assert {k for k in out} == ({k for k in core} | {k for k in rest}) - {"partial", "week", "n_proposals"}
+    assert rest["news"] == out["news"] and len(core["news"]) < len(rest["news"]) and core["partial"] is True
+    w, ids = core["week"], {x["id"] for x in core["news"]}
+    assert w["n"] == sum(x["date"] >= w["since"] for x in out["news"]) and set(w["changes"]) <= ids
+    top = [next(x for x in out["news"] if x["id"] == i) for i in w["changes"]]
+    assert [x["importance"] for x in top] == sorted((x["importance"] for x in top), reverse=True)

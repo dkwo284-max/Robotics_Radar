@@ -592,9 +592,9 @@ def build(history: dict | None = None) -> tuple[dict, list[str]]:
         "scenarios": market["scenarios"],
         "bom": {**{k: v for k, v in market["bom"].items() if k != "items"}, "items": bom_items(market["bom"])},
         "news": nb,
-        "freshness": freshness(companies, market["as_of"]),
-        "track": track_record(companies, market["as_of"]),
-        "sales_board": sales_board(companies, market["bom"]["items"], nb, today),
+        # 오늘을 기준으로 센다: 큐레이션 기준일로 세면 이미 끝난 해의 계획이 '앞으로 남은 일정'으로 보인다
+        "freshness": freshness(companies, today),
+        "track": track_record(companies, today),
         "korea_board": sales_board(companies, market["bom"]["items"], nb, today, limit=24),
         "conferences": conferences({c["id"] for c in companies}, today, warnings),
         "score_history": score_history(history, companies),
@@ -625,6 +625,39 @@ def build(history: dict | None = None) -> tuple[dict, list[str]]:
         "_new_changes": new_changes,
     }
     return out, warnings
+
+
+# 화면이 처음에 받지 않아도 되는 무거운 칸 — rest.json 으로 나눠 첫 화면 뒤에 이어 받는다(dashboard.json 은 허브용으로 전부 담은 파일 그대로)
+REST_KEYS = ("playbook", "roadmap_watch", "proposals", "patents", "patent_hub", "patent_ref", "papers", "kpis", "auto_updates", "auto_rejected", "signpost_moves")
+
+
+def week_block(news: list[dict], today: str) -> dict:
+    """최근 7일 소식에서 뽑은 홈 첫 화면용 요약: 가장 중요한 소식 3건과 기업별 소식 수. 화면은 여기에 관심 기업 가산만 더한다."""
+    since = (date.fromisoformat(today) - timedelta(days=7)).isoformat()
+    rows = [x for x in news if x["date"] >= since]
+    top = sorted(sorted(rows, key=lambda x: x["date"], reverse=True), key=lambda x: (-(x.get("importance") or 0), -(x.get("n_src") or 1)))[:3]
+    cos: dict[str, dict] = {}
+    for x in rows:
+        for cid in x.get("companies") or []:
+            o = cos.setdefault(cid, {"id": cid, "n": 0, "key": 0})
+            o["n"] += 1
+            o["key"] += (x.get("importance") or 0) >= 3
+    return {"since": since, "n": len(rows), "changes": [x["id"] for x in top], "cos": sorted(cos.values(), key=lambda o: (-o["key"] * 5 - o["n"], o["id"]))}
+
+
+def split_out(out: dict, today: str) -> tuple[dict, dict]:
+    """첫 화면용 core 와 나머지 rest. core 의 news 는 홈에 바로 보이는 것(요약에 쓴 소식 + 기업마다 최근 1건)만."""
+    news, week = out["news"], week_block(out["news"], today)
+    refs = {r for role in ((out.get("digest") or {}).get("roles") or {}).values() for b in role.get("bullets", []) for r in b.get("refs", [])}
+    keep, seen = set(week["changes"]) | refs, set()
+    for x in news:  # 최근 것부터 정렬돼 있다
+        fresh = [c for c in x.get("companies") or [] if c not in seen]
+        if fresh:
+            seen.update(fresh)
+            keep.add(x["id"])
+    core = {k: v for k, v in out.items() if k not in REST_KEYS and k != "news"}
+    core |= {"news": [x for x in news if x["id"] in keep], "partial": True, "week": week, "n_proposals": len(out.get("proposals", []))}
+    return core, {"generated_at": out["generated_at"], "news": news, **{k: out[k] for k in REST_KEYS}}
 
 
 def record_history(companies: list[dict], today: str) -> None:
@@ -670,6 +703,9 @@ def main(argv: list[str] | None = None) -> int:
     today = datetime.now(timezone.utc).date().isoformat()
     state, new = out.pop("_state"), out.pop("_new_changes")
     write_json(OUT / "dashboard.json", out)
+    core, rest = split_out(out, today)
+    write_json(OUT / "core.json", core)
+    write_json(OUT / "rest.json", rest)
     # 변화 로그: 오늘 생긴 변화만 덧붙이고 상태를 갱신 (1년 보관)
     log_items = read_json(SRC / "changes.json", {"items": []})["items"]
     if new or not (SRC / "changes.json").exists():
