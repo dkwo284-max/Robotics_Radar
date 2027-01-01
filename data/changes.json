@@ -1,6 +1,30 @@
 {
 "items":[
 {
+"date":"2027-01-01",
+"kind":"paper",
+"layer":"hand",
+"title":"논문 신호(다지 손) 최근 12개월 188 → 281편",
+"roles":[
+"strategy",
+"engineer"
+],
+"frm":188,
+"to":281
+},
+{
+"date":"2027-01-01",
+"kind":"paper",
+"layer":"tactile",
+"title":"논문 신호(촉각 센서) 최근 12개월 238 → 303편",
+"roles":[
+"strategy",
+"engineer"
+],
+"frm":238,
+"to":303
+},
+{
 "date":"2026-12-18",
 "kind":"fact",
 "company":"pi",
